@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bar St-Hub">
+<title>Aide-Mémoire Bar</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital@1&family=DM+Sans:wght@400;500&display=swap');
+:root{--gold:#c9a84c;--gold2:#e8c96a;--black:#0a0a0a;--dark:#111;--card:#1a1a1a;--border:#2a2a2a;--white:#f5f0e8;--muted:#777}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;min-height:100vh}
+header{background:var(--dark);border-bottom:1px solid var(--border);padding:18px 16px 14px;text-align:center;position:sticky;top:0;z-index:50}
+.ht{font-family:'Bebas Neue',cursive;font-size:clamp(24px,7vw,46px);letter-spacing:6px;color:var(--gold);line-height:1}
+.hs{font-family:'Playfair Display',serif;font-style:italic;font-size:12px;color:var(--muted);letter-spacing:2px;margin-top:4px}
+.bc{display:flex;align-items:center;gap:6px;padding:10px 14px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border);background:var(--dark);flex-wrap:wrap}
+.bc a{color:var(--gold);cursor:pointer;text-decoration:none}
+.bc .cur{color:var(--white)}
+.view{display:none;padding:18px 14px;max-width:540px;margin:0 auto}
+.view.on{display:block}
+.slabel{font-family:'Bebas Neue',cursive;letter-spacing:4px;font-size:10px;color:var(--muted);margin-bottom:12px}
+.pbtn{background:#1a160a;border:1px solid #3a2f10;border-radius:10px;padding:16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;margin-bottom:24px}
+.pbtn:active{opacity:.7}
+.pl{font-family:'Bebas Neue',cursive;font-size:22px;letter-spacing:3px;color:var(--gold)}
+.pc{font-size:11px;color:var(--muted);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+@media(min-width:360px){.grid{grid-template-columns:repeat(5,1fr)}}
+.lbtn{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:14px 4px;text-align:center;cursor:pointer}
+.lbtn:active{border-color:var(--gold)}
+.lbtn b{font-family:'Bebas Neue',cursive;font-size:30px;color:var(--gold);line-height:1;display:block}
+.lbtn small{font-size:10px;color:var(--muted);margin-top:2px;display:block}
+.ltitle{font-family:'Bebas Neue',cursive;font-size:42px;color:var(--gold);letter-spacing:3px;margin-bottom:14px}
+.ditem{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px 15px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.ditem:active{border-color:var(--gold)}
+.dname{font-weight:500;font-size:14px}
+.dtag{font-size:10px;color:var(--muted);background:var(--border);padding:3px 8px;border-radius:20px;margin-left:8px;flex-shrink:0}
+.darr{color:var(--gold);font-size:20px;margin-left:6px}
+.back{color:var(--gold);cursor:pointer;font-size:13px;display:flex;align-items:center;gap:5px;margin-bottom:16px}
+.dcard{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.demoji{font-size:72px;text-align:center;padding:28px 16px 20px;background:#151515;display:block}
+.dbody{padding:18px}
+.dname2{font-family:'Bebas Neue',cursive;font-size:32px;color:var(--gold);letter-spacing:2px;line-height:1.1;margin-bottom:3px}
+.dcat{font-family:'Playfair Display',serif;font-style:italic;font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:16px}
+.ititle{font-family:'Bebas Neue',cursive;letter-spacing:3px;font-size:10px;color:var(--muted);margin-bottom:8px}
+.irow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px}
+.irow:last-child{border-bottom:none}
+.iqty{color:var(--gold);font-weight:600;font-size:12px;margin-left:8px;flex-shrink:0}
+.gbadge{display:inline-block;margin-top:12px;background:#1e1a10;border:1px solid #3a2f10;border-radius:20px;padding:4px 12px;font-size:11px;color:var(--gold2)}
+.note{margin-top:10px;background:#181818;border-left:3px solid var(--gold);padding:9px 12px;border-radius:0 5px 5px 0;font-size:12px;color:var(--muted);font-style:italic}
+.divider{height:1px;background:var(--border);margin:18px 0}
+.pref{font-size:11px;color:#444;text-align:center;margin-bottom:14px}
+.psect{margin-top:18px}
+.plabel{font-family:'Bebas Neue',cursive;letter-spacing:3px;font-size:10px;color:var(--muted);margin-bottom:8px}
+.pimg{width:100%;border-radius:10px;border:1px solid var(--border);display:block;cursor:zoom-in}
+.phint{font-size:10px;color:#444;text-align:center;margin-top:5px}
+.loading{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+.lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:999;flex-direction:column;align-items:center;justify-content:center;padding:10px}
+.lb.on{display:flex}
+.lb img{max-width:100%;max-height:88vh;object-fit:contain;border-radius:6px}
+.lbx{position:absolute;top:12px;right:16px;color:var(--gold);font-family:'Bebas Neue',cursive;font-size:36px;cursor:pointer;line-height:1}
+.lbh{color:#444;font-size:10px;margin-top:8px}
+.view{animation:fi .15s ease}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ht">Aide-Mémoire Bar</div>
+  <div class="hs">Guide des cocktails &amp; digestifs</div>
+</header>
+<nav class="bc" id="bc"><a onclick="goHome()">Accueil</a></nav>
+<div class="view on" id="v-home">
+  <p class="slabel">🍹 Pichets</p>
+  <div class="pbtn" onclick="showL('PICHET')">
+    <div style="display:flex;align-items:center;gap:12px">
+      <span style="font-size:26px">🫙</span>
+      <div><div class="pl">Pichets</div><div class="pc" id="pc">— cocktails</div></div>
+    </div>
+    <span style="color:var(--gold);font-size:22px">›</span>
+  </div>
+  <p class="slabel">🔤 Par lettre</p>
+  <div class="grid" id="lgrid"></div>
+</div>
+<div class="view" id="v-list">
+  <div class="back" onclick="goHome()">← Retour</div>
+  <div class="ltitle" id="ltitle"></div>
+  <div id="dlist"></div>
+</div>
+<div class="view" id="v-detail">
+  <div class="back" id="dback">← Retour</div>
+  <div id="dcontent"></div>
+</div>
+<div class="lb" id="lb" onclick="closeLb()">
+  <div class="lbx">✕</div>
+  <img id="lbimg" src="" alt="">
+  <div class="lbh">Appuyez pour fermer · Pincez pour zoomer</div>
+</div>
+<script>
+const DATA=[
+{n:"César Classique",c:"Cocktail",g:"Boston 16oz",p:false,pg:2,e:"🍅",i:[{n:"Vodka",q:"1.5 oz"},{n:"Jus de palourde (Clamato)",q:"Compléter"},{n:"Sel de céleri au pourtour",q:""},{n:"Quartier de citron pressé",q:"0.25 oz"},{n:"Tabasco",q:"2 gouttes"},{n:"Worcestershire",q:"4 gouttes"},{n:"Branche de céleri",q:"1"}],note:"Version sans alcool: retirez la vodka."},
+{n:"César BBQ",c:"Cocktail",g:"Boston 16oz",p:false,pg:2,e:"🍅",i:[{n:"Gin Tanqueray",q:"1.5 oz"},{n:"Épice sel BBQ au pourtour",q:""},{n:"Quartier de lime pressé",q:"0.25 oz"},{n:"Tabasco",q:"2 gouttes"},{n:"Worcestershire",q:"3 gouttes"},{n:"Jus de palourde (Clamato)",q:"Compléter"}],note:"Brochette incluse."},
+{n:"Coccinelle Jaune",c:"Cocktail",g:"Old Fashioned",p:false,pg:3,e:"🍋",i:[{n:"Gin Ungava",q:"1.5 oz"},{n:"Jus d'ananas",q:"1.75 oz"},{n:"Citron pressé",q:"0.5 oz"},{n:"Sirop simple",q:"0.5 oz"},{n:"Tonique",q:"1.5 oz"}],note:"Versez en retenant la glace."},
+{n:"Cosmopolitain",c:"Cocktail",g:"Verre Martini",p:false,pg:4,e:"🍸",i:[{n:"Vodka",q:"1 oz"},{n:"Triple Sec",q:"0.5 oz"},{n:"Jus de canneberges",q:"1.5 oz"}],note:"Versez en retenant la glace."},
+{n:"Daiquiri aux Fraises",c:"Cocktail",g:"Verre Cyclone",p:false,pg:5,e:"🍓",i:[{n:"Rhum blanc",q:"1.5 oz"},{n:"Coulis de fraises",q:"4 oz"},{n:"Citron pressé",q:"2 oz"},{n:"Sucre au pourtour",q:""}],note:"Servir avec une paille en carton."},
+{n:"Daiquiri (sans alcool)",c:"Sans alcool",g:"Verre Cyclone",p:false,pg:5,e:"🍓",i:[{n:"Coulis de fraises",q:"4 oz"},{n:"Sirop simple",q:"1 oz"},{n:"Eau chaude",q:"1 oz"},{n:"Sucre au pourtour",q:""}]},
+{n:"Espresso Martini à l'Érable",c:"Cocktail",g:"Old Fashioned Strié",p:false,pg:6,e:"☕",i:[{n:"Concentré de café",q:"1 oz"},{n:"Coureur des Bois",q:"0.75 oz"},{n:"Vodka Ketel One",q:"0.75 oz"},{n:"Sirop d'érable",q:"0.5 oz"}],note:"Versez en retenant la glace. Secouer un peu de cannelle."},
+{n:"Étoile du Nord",c:"Cocktail",g:"Verre Vin Sans Pied",p:false,pg:21,e:"⭐",i:[{n:"Rhum épicé Chic Choc",q:"1 oz"},{n:"Sirop d'érable",q:"0.5 oz"},{n:"Citron pressé",q:"0.5 oz"},{n:"Pincée de cannelle",q:"1"},{n:"Jus de pommes",q:"2 oz"},{n:"7UP",q:"3 oz"}]},
+{n:"Long Island Iced Tea",c:"Cocktail",g:"Cyclone",p:false,pg:20,e:"🍋",i:[{n:"Gin Gordon",q:"0.5 oz"},{n:"Rhum blanc",q:"0.5 oz"},{n:"Vodka",q:"0.5 oz"},{n:"Téquila",q:"0.25 oz"},{n:"Triple Sec",q:"0.25 oz"},{n:"Citron pressé",q:"2 oz"},{n:"Pepsi",q:"3 oz"}],note:"Servir avec une paille en carton."},
+{n:"Margarita",c:"Cocktail",g:"Cyclone",p:false,pg:7,e:"🍹",i:[{n:"Téquila Hornitos",q:"1 oz"},{n:"Triple Sec",q:"0.5 oz"},{n:"Prép. Margarita",q:"4 oz"},{n:"Sel au pourtour",q:""}],note:"Servir avec une paille en carton."},
+{n:"Margarita (sans alcool)",c:"Sans alcool",g:"Cyclone",p:false,pg:7,e:"🍹",i:[{n:"Prép. Margarita",q:"4 oz"},{n:"Sirop simple",q:"1 oz"},{n:"Eau chaude",q:"1 oz"},{n:"Sel au pourtour",q:""}]},
+{n:"Margarita Don Julio",c:"Cocktail",g:"Martini",p:false,pg:8,e:"🍹",i:[{n:"Téquila Don Julio",q:"1.5 oz"},{n:"Jus d'ananas",q:"1 oz"},{n:"Sirop simple",q:"0.5 oz"},{n:"Lime pressée",q:"0.5 oz"},{n:"Demi rim épice poivre citron",q:""}],note:"Versez en retenant la glace."},
+{n:"Martini Dry",c:"Cocktail",g:"Martini",p:false,pg:10,e:"🍸",i:[{n:"Gin Tanqueray",q:"2 oz"},{n:"Vermouth Martini",q:"0.5 oz"}],note:"Versez en retenant la glace. Garnir d'olives."},
+{n:"Martini Extra Dry",c:"Cocktail",g:"Martini",p:false,pg:10,e:"🍸",i:[{n:"Gin Tanqueray",q:"2.25 oz"},{n:"Vermouth Martini",q:"0.25 oz"}],note:"Versez en retenant la glace. Garnir d'un zeste de citron."},
+{n:"Martini Spritz",c:"Cocktail",g:"Hi-Ball Haut",p:false,pg:9,e:"🥂",i:[{n:"Aperol",q:"0.75 oz"},{n:"St-Germain",q:"0.75 oz"},{n:"Vermouth Martini",q:"0.75 oz"},{n:"Citron pressé",q:"0.5 oz"},{n:"Soda",q:"3 oz"}]},
+{n:"Moscow Mule",c:"Cocktail",g:"Tasse en cuivre",p:false,pg:15,e:"🫚",i:[{n:"Vodka Dirty Devil",q:"1 oz"},{n:"Lime pressée",q:"0.5 oz"},{n:"Soda gingembre",q:"5 oz"}],note:"Versez en retenant la glace."},
+{n:"Mule Mezcal",c:"Cocktail",g:"Tasse en cuivre",p:false,pg:15,e:"🌵",i:[{n:"Mezcal",q:"1 oz"},{n:"Lime pressée",q:"0.5 oz"},{n:"Soda gingembre",q:"5 oz"},{n:"Pincée poivre moulu",q:"1"}]},
+{n:"Negroni",c:"Cocktail",g:"Old Fashioned Strié",p:false,pg:14,e:"🍊",i:[{n:"Gin Tanqueray",q:"1 oz"},{n:"Campari",q:"1 oz"},{n:"Vermouth Martini",q:"1 oz"}],note:"Mélangez puis versez en retenant la glace."},
+{n:"Nuage Bleu Pétillant",c:"Sans alcool",g:"Verre Enfant",p:false,pg:22,e:"💙",i:[{n:"Soda",q:"3.5 oz"},{n:"7UP",q:"3.5 oz"}],note:"Boisson pour enfant. Brochette incluse."},
+{n:"Old Fashioned",c:"Cocktail",g:"Old Fashioned Strié",p:false,pg:13,e:"🥃",i:[{n:"Whisky Crown Royal",q:"2 oz"},{n:"Sirop simple",q:"0.25 oz"},{n:"Amer angustura",q:"4-5 traits"}],note:"Mélangez puis versez en retenant la glace."},
+{n:"Paloma Rosé",c:"Cocktail",g:"Hi-Ball Haut",p:false,pg:11,e:"🌸",i:[{n:"Téquila Hornitos",q:"0.75 oz"},{n:"Vin rosé Blush d'été",q:"0.75 oz"},{n:"St-Germain",q:"0.5 oz"},{n:"Lime pressée",q:"0.5 oz"},{n:"Jus de pamplemousse",q:"3 oz"},{n:"Soda",q:"2 oz"}]},
+{n:"Pina Colada",c:"Cocktail",g:"Cyclone",p:false,pg:23,e:"🍍",i:[{n:"Malibu",q:"1.5 oz"},{n:"Prép. Pina Colada",q:"4 oz"}],note:"Servir avec une paille en carton. Brochette incluse."},
+{n:"Pina Colada (sans alcool)",c:"Sans alcool",g:"Cyclone",p:false,pg:23,e:"🍍",i:[{n:"Sirop simple",q:"1 oz"},{n:"Eau chaude",q:"1 oz"},{n:"Prép. Pina Colada",q:"4 oz"}]},
+{n:"Ranch Water",c:"Cocktail",g:"Hi-Ball Haut",p:false,pg:12,e:"🌵",i:[{n:"Téquila Don Julio",q:"1.5 oz"},{n:"Sirop simple",q:"0.5 oz"},{n:"Lime pressée",q:"0.5 oz"},{n:"Bubly",q:"4 oz"}]},
+{n:"Romeo's Tonic",c:"Cocktail",g:"Old Fashioned",p:false,pg:25,e:"🥒",i:[{n:"Gin Romeo's Ungava",q:"1.5 oz"},{n:"Demi-quartiers de citron",q:"2"},{n:"Rondelles de concombre",q:"3"},{n:"Tonique",q:"4 oz"}],note:"Offert seulement au Québec."},
+{n:"Sex on the Beach",c:"Cocktail",g:"Cyclone",p:false,pg:24,e:"🏖️",i:[{n:"Grenadine",q:"0.25 oz"},{n:"Vodka",q:"0.75 oz"},{n:"Peach Schnapps",q:"0.75 oz"},{n:"Jus d'orange",q:"3 oz"},{n:"Jus de canneberges",q:"3 oz"}],note:"Servir avec une paille en carton."},
+{n:"Spritz Classique",c:"Cocktail",g:"Verre à Vin",p:false,pg:26,e:"🥂",i:[{n:"Aperol",q:"2 oz"},{n:"Mousseux",q:"3 oz"},{n:"Soda",q:"1 oz"}],note:"Garnir d'une rondelle d'orange."},
+{n:"Zombie",c:"Cocktail",g:"Old Fashioned Strié",p:false,pg:27,e:"🧟",i:[{n:"Rhum blanc",q:"0.5 oz"},{n:"Rhum épicé",q:"0.5 oz"},{n:"Rhum foncé",q:"0.5 oz"},{n:"Jus d'orange",q:"1 oz"},{n:"Jus d'ananas",q:"1 oz"},{n:"Lime pressée",q:"0.5 oz"}],note:"Garnir d'une cerise et d'un quartier d'orange."},
+{n:"Zombie (sans alcool)",c:"Sans alcool",g:"Old Fashioned Strié",p:false,pg:27,e:"🧟",i:[{n:"Jus d'orange",q:"2 oz"},{n:"Jus d'ananas",q:"1.5 oz"},{n:"Lime pressée",q:"0.5 oz"},{n:"Grenadine",q:"3 gouttes"}]},
+{n:"Mojito Classique",c:"Cocktail",g:"Boston 16oz",p:true,pg:16,e:"🌿",i:[{n:"Rhum blanc",q:"1.5 oz"},{n:"Demi-quartiers de lime",q:"2"},{n:"Feuilles de menthe",q:"8"},{n:"Sirop simple",q:"1 oz"},{n:"Soda",q:"3 oz"}],pi:[{n:"Rhum blanc",q:"4.5 oz"},{n:"Demi-quartiers de lime",q:"12"},{n:"Feuilles de menthe",q:"8"},{n:"Sirop simple",q:"1.5 oz"},{n:"Soda",q:"9 oz"}],note:"Écrasez avec un pilon."},
+{n:"Mojito aux Fraises",c:"Cocktail",g:"Boston 16oz",p:true,pg:17,e:"🍓",i:[{n:"Rhum blanc",q:"1.5 oz"},{n:"Fraises coupées en 2",q:"2"},{n:"Citron pressé",q:"0.25 oz"},{n:"Sirop simple",q:"0.5 oz"},{n:"Soda",q:"3 oz"}],pi:[{n:"Rhum blanc",q:"4.5 oz"},{n:"Fraises coupées en 2",q:"6"},{n:"Citron pressé",q:"0.75 oz"},{n:"Sirop simple",q:"1.5 oz"},{n:"Soda",q:"9 oz"}],note:"Écrasez avec un pilon."},
+{n:"Mojito St-Germain",c:"Cocktail",g:"Boston 16oz",p:true,pg:18,e:"🌸",i:[{n:"Rhum blanc",q:"0.75 oz"},{n:"St-Germain",q:"1 oz"},{n:"Citron",q:"4 demi-quartiers"},{n:"Menthe",q:"8 feuilles"},{n:"Sirop simple",q:"0.5 oz"},{n:"Soda",q:"3 oz"}],pi:[{n:"Rhum blanc",q:"2.25 oz"},{n:"St-Germain",q:"3 oz"},{n:"Citron",q:"12 demi-quartiers"},{n:"Menthe",q:"24 feuilles"},{n:"Sirop simple",q:"2 oz"},{n:"Soda",q:"12 oz"}],note:"Écrasez avec un pilon."},
+{n:"Mojito Orange-Gingembre",c:"Cocktail",g:"Boston 16oz",p:true,pg:19,e:"🍊",i:[{n:"Rhum épicé",q:"1.5 oz"},{n:"Orange",q:"2 demi-quartiers"},{n:"Menthe",q:"8 feuilles"},{n:"Soda gingembre",q:"3 oz"}],pi:[{n:"Rhum épicé",q:"4.5 oz"},{n:"Orange",q:"9 demi-quartiers"},{n:"Menthe",q:"8 feuilles"},{n:"Soda gingembre",q:"9 oz"}],note:"Écrasez avec un pilon."},
+{n:"Sangria Blanche St-Hub",c:"Sangria",g:"Verre Vin Sans Pied",p:true,pg:28,e:"🍷",i:[{n:"Vin blanc maison",q:"3 oz"},{n:"Brandy",q:"0.25 oz"},{n:"Triple Sec",q:"0.25 oz"},{n:"Jus d'orange",q:"1 oz"},{n:"Sirop simple",q:"1 oz"},{n:"Soda",q:"1.25 oz"},{n:"Fruits citrus",q:"2 de chaque"},{n:"Cerise marasquin",q:"1"}],pi:[{n:"Vin blanc maison",q:"12 oz"},{n:"Brandy",q:"1 oz"},{n:"Triple Sec",q:"1 oz"},{n:"Jus d'orange",q:"4 oz"},{n:"Sirop simple",q:"4 oz"},{n:"Soda",q:"5 oz"},{n:"Cerises marasquin",q:"4"}]},
+{n:"Sangria Rouge St-Hub",c:"Sangria",g:"Verre Vin Sans Pied",p:true,pg:31,e:"🍷",i:[{n:"Vin rouge maison",q:"3 oz"},{n:"Brandy",q:"0.25 oz"},{n:"Triple Sec",q:"0.25 oz"},{n:"Jus d'orange",q:"1 oz"},{n:"Sirop simple",q:"1 oz"},{n:"Soda",q:"1.25 oz"},{n:"Fruits citrus",q:"2 de chaque"},{n:"Cerise marasquin",q:"1"}],pi:[{n:"Vin rouge maison",q:"12 oz"},{n:"Brandy",q:"1 oz"},{n:"Triple Sec",q:"1 oz"},{n:"Jus d'orange",q:"4 oz"},{n:"Sirop simple",q:"4 oz"},{n:"Soda",q:"5 oz"}]},
+{n:"Sangria Rosée Dirty Devil",c:"Sangria",g:"Verre Vin Sans Pied",p:true,pg:30,e:"🌹",i:[{n:"Vin rosé Blush d'été",q:"3 oz"},{n:"Vodka Dirty Devil",q:"0.5 oz"},{n:"Jus de canneberge",q:"1 oz"},{n:"7UP",q:"2 oz"},{n:"Demi-fraises",q:"4"},{n:"Lime",q:"4 demi-quartiers"}],pi:[{n:"Vin rosé Blush d'été",q:"12 oz"},{n:"Vodka Dirty Devil",q:"2 oz"},{n:"Jus de canneberge",q:"4 oz"},{n:"7UP",q:"8 oz"},{n:"Demi-fraises",q:"16"},{n:"Lime",q:"16 demi-quartiers"}]},
+{n:"Sangria Hornitos Blanche",c:"Sangria",g:"Verre Vin Sans Pied",p:true,pg:29,e:"🥂",i:[{n:"Vin blanc maison",q:"3 oz"},{n:"Téquila",q:"0.5 oz"},{n:"Triple Sec",q:"0.5 oz"},{n:"Jus d'orange",q:"1 oz"},{n:"7UP",q:"1 oz"},{n:"Fruits citrus",q:"2 de chaque"}],pi:[{n:"Vin blanc maison",q:"12 oz"},{n:"Téquila",q:"2 oz"},{n:"Triple Sec",q:"2 oz"},{n:"Jus d'orange",q:"4 oz"},{n:"7UP",q:"4 oz"}]},
+{n:"Sangria Rouge Signée",c:"Sangria",g:"Verre Vin Sans Pied",p:true,pg:32,e:"🍷",i:[{n:"Vermouth rouge",q:"1.5 oz"},{n:"Jus d'orange",q:"2 oz"},{n:"Jus de canneberge",q:"2 oz"},{n:"7UP",q:"1 oz"},{n:"Orange",q:"2 quartiers"},{n:"Fruits des champs",q:"2 c. à soupe"}],pi:[{n:"Vermouth rouge",q:"6 oz"},{n:"Jus d'orange",q:"8.5 oz"},{n:"Jus de canneberge",q:"8.5 oz"},{n:"7UP",q:"4 oz"},{n:"Orange",q:"8 quartiers"},{n:"Fruits des champs",q:"0.5 tasse"}]},
+{n:"Sangria Tanqueray",c:"Sangria",g:"Verre Vin Sans Pied",p:true,pg:33,e:"🍷",i:[{n:"Vin rouge maison",q:"3 oz"},{n:"Gin Tanqueray",q:"0.5 oz"},{n:"Triple Sec",q:"0.5 oz"},{n:"Jus d'orange",q:"2 oz"},{n:"Sirop simple",q:"0.5 oz"},{n:"7UP",q:"1 oz"},{n:"Orange",q:"4 demi-quartiers"},{n:"Petits fruits égouttés",q:"1.1 oz"}],pi:[{n:"Vin rouge maison",q:"12 oz"},{n:"Gin Tanqueray",q:"2 oz"},{n:"Triple Sec",q:"2 oz"},{n:"Jus d'orange",q:"8 oz"},{n:"Sirop simple",q:"2 oz"},{n:"7UP",q:"4 oz"}]},
+{n:"Café B-52",c:"Café alcoolisé",g:"Verre à café",p:false,pg:34,e:"☕",i:[{n:"Liqueur de café",q:"0.5 oz"},{n:"Baileys",q:"0.5 oz"},{n:"Grand Marnier",q:"0.5 oz"},{n:"Café chaud",q:"5 oz"},{n:"Sucre au pourtour",q:""}],note:"Garnir de crème fouettée + 0.25 oz sirop crème irlandaise."},
+{n:"Café Baileys",c:"Café alcoolisé",g:"Verre à café",p:false,pg:35,e:"☕",i:[{n:"Baileys",q:"1.5 oz"},{n:"Café chaud",q:"5 oz"},{n:"Sucre au pourtour",q:""}],note:"Garnir de crème fouettée + 0.25 oz sirop crème irlandaise."},
+{n:"Café Brésilien",c:"Café alcoolisé",g:"Verre à café",p:false,pg:35,e:"☕",i:[{n:"Brandy",q:"0.5 oz"},{n:"Grand Marnier",q:"0.5 oz"},{n:"Liqueur de café",q:"0.5 oz"},{n:"Café chaud",q:"5 oz"},{n:"Sucre au pourtour",q:""}],note:"Garnir de crème fouettée + 0.25 oz sirop crème irlandaise."},
+{n:"Café Coureur des Bois",c:"Café alcoolisé",g:"Verre à café",p:false,pg:34,e:"☕",i:[{n:"Coureur des Bois",q:"1.5 oz"},{n:"Café chaud",q:"5 oz"},{n:"Sucre au pourtour",q:""}],note:"Garnir de crème fouettée + 0.25 oz sirop crème irlandaise."},
+{n:"Café Espagnol",c:"Café alcoolisé",g:"Verre à café",p:false,pg:36,e:"☕",i:[{n:"Brandy",q:"1 oz"},{n:"Liqueur de café",q:"0.5 oz"},{n:"Café chaud",q:"5 oz"},{n:"Sucre au pourtour",q:""}],note:"Garnir de crème fouettée + 0.25 oz sirop crème irlandaise."},
+{n:"Café Grand Marnier",c:"Café alcoolisé",g:"Verre à café",p:false,pg:36,e:"☕",i:[{n:"Grand Marnier",q:"1.5 oz"},{n:"Café chaud",q:"5 oz"},{n:"Sucre au pourtour",q:""}],note:"Garnir de crème fouettée + 0.25 oz sirop crème irlandaise."},
+{n:"Café Irlandais",c:"Café alcoolisé",g:"Verre à café",p:false,pg:37,e:"☕",i:[{n:"Whisky irlandais",q:"1 oz"},{n:"Irish Mist",q:"0.25 oz"},{n:"Liqueur de café",q:"0.25 oz"},{n:"Café chaud",q:"5 oz"},{n:"Sucre au pourtour",q:""}],note:"Garnir de crème fouettée + 0.25 oz sirop crème irlandaise."},
+{n:"Café Jamaïcain",c:"Café alcoolisé",g:"Verre à café",p:false,pg:37,e:"☕",i:[{n:"Rhum foncé",q:"1 oz"},{n:"Liqueur de café",q:"0.25 oz"},{n:"Café chaud",q:"5 oz"},{n:"Sucre au pourtour",q:""}],note:"Garnir de crème fouettée + 0.25 oz sirop crème irlandaise."},
+{n:"B-52 (shooter)",c:"Shooter",g:"Verre shooter",p:false,pg:38,e:"💥",i:[{n:"Liqueur de café",q:"0.25 oz"},{n:"Grand Marnier",q:"0.25 oz"},{n:"Baileys",q:"0.25 oz"}]},
+{n:"B-52 (digestif)",c:"Digestif",g:"Verre ballon",p:false,pg:38,e:"💥",i:[{n:"Liqueur de café",q:"0.5 oz"},{n:"Grand Marnier",q:"0.5 oz"},{n:"Baileys",q:"0.5 oz"}]},
+{n:"Stinger (shooter)",c:"Shooter",g:"Verre shooter",p:false,pg:39,e:"🌿",i:[{n:"Cognac",q:"0.5 oz"},{n:"Crème menthe",q:"0.25 oz"}]},
+{n:"Stinger (digestif)",c:"Digestif",g:"Verre ballon",p:false,pg:39,e:"🌿",i:[{n:"Cognac",q:"1 oz"},{n:"Crème menthe",q:"0.5 oz"}],note:"Mélangez avec glace."},
+];
+let curL=null;
+function grps(){const g={};DATA.forEach(d=>{if(d.p)(g.PICHET=g.PICHET||[]).push(d);(g[d.n[0].toUpperCase()]=g[d.n[0].toUpperCase()]||[]).push(d);});return g;}
+function init(){const g=grps();document.getElementById('pc').textContent=(g.PICHET||[]).length+' cocktails';const grid=document.getElementById('lgrid');Object.keys(g).filter(k=>k!=='PICHET').sort().forEach(l=>{const b=document.createElement('div');b.className='lbtn';b.innerHTML='<b>'+l+'</b><small>'+g[l].length+'</small>';b.onclick=()=>showL(l);grid.appendChild(b);});}
+function showL(l){curL=l;const g=grps();document.getElementById('ltitle').textContent=l==='PICHET'?'🫙 Pichets':l;const c=document.getElementById('dlist');c.innerHTML='';(g[l]||[]).forEach(d=>{const el=document.createElement('div');el.className='ditem';el.innerHTML='<div style="display:flex;align-items:center;gap:10px;flex:1;min-width:0"><span style="font-size:20px;flex-shrink:0">'+d.e+'</span><span class="dname">'+d.n+'</span></div><span class="dtag">'+d.c+'</span><span class="darr">›</span>';el.onclick=()=>showD(d);c.appendChild(el);});setBc([{t:'Accueil',fn:goHome},{t:l==='PICHET'?'Pichets':l,cur:true}]);show('v-list');}
+function showD(d){
+  document.getElementById('dback').onclick=()=>showL(curL);
+  const ings=d.i.map(x=>'<div class="irow"><span>'+x.n+'</span><span class="iqty">'+x.q+'</span></div>').join('');
+  let pich='';
+  if(d.pi){pich='<div class="divider"></div><div class="ititle">🫙 FORMAT PICHET (44 oz)</div>'+d.pi.map(x=>'<div class="irow"><span>'+x.n+'</span><span class="iqty">'+x.q+'</span></div>').join('');}
+  const pid='ph'+d.pg;
+  document.getElementById('dcontent').innerHTML='<div class="dcard"><span class="demoji">'+d.e+'</span><div class="dbody"><div class="dname2">'+d.n+'</div><div class="dcat">'+d.c+'</div><div class="ititle">Ingrédients</div>'+ings+'<span class="gbadge">🥃 '+d.g+'</span>'+(d.note?'<div class="note">'+d.note+'</div>':'')+pich+'</div></div><div class="pref">Réf. page '+d.pg+' du guide</div><div class="psect"><div class="plabel">📸 Photo de la recette</div><div id="'+pid+'"><div class="loading">Chargement...</div></div></div>';
+  setBc([{t:'Accueil',fn:goHome},{t:curL==='PICHET'?'Pichets':curL,fn:()=>showL(curL)},{t:d.n,cur:true}]);
+  show('v-detail');
+  const img=new Image();img.className='pimg';img.alt='Recette';
+  img.onload=function(){const c=document.getElementById(pid);if(!c)return;c.innerHTML='';c.appendChild(img);const h=document.createElement('div');h.className='phint';h.textContent='Appuyez pour agrandir';c.appendChild(h);img.onclick=function(){openLb(img.src);};};
+  img.onerror=function(){const c=document.getElementById(pid);if(c)c.innerHTML='<div class="loading" style="color:#333">—</div>';};
+  img.src='p/'+d.pg+'.jpg';
+}
+function goHome(){curL=null;setBc([]);show('v-home');}
+function show(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));document.getElementById(id).classList.add('on');window.scrollTo(0,0);}
+function setBc(items){let h='<a onclick="goHome()">Accueil</a>';items.forEach(it=>{h+=' <span style="color:#444">›</span> ';if(it.cur)h+='<span class="cur">'+it.t+'</span>';else{const f=it.fn;h+='<a onclick="('+f.toString()+')()">'+it.t+'</a>';}});document.getElementById('bc').innerHTML=h;}
+function openLb(src){document.getElementById('lbimg').src=src;document.getElementById('lb').classList.add('on');document.body.style.overflow='hidden';}
+function closeLb(){document.getElementById('lb').classList.remove('on');document.body.style.overflow='';}
+init();
+</script>
+</body>
+</html>
